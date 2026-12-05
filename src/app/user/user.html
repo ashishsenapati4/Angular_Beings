@@ -1,0 +1,27 @@
+<!-- <h1>Heading in user component</h1>
+<button>Add new user</button> -->
+
+<h1>If Else | Control Flow</h1>
+
+<!-- if directive -->
+@if(display){ 
+    <div style="background-color: green; height: 200px;width: 190px;"></div>
+}
+<button (click)="hideDiv()">Hide Me!</button>
+<button (click)="showDiv()">show Me!</button>
+<button (click)="toggle()">{{display ? 'Hide' : 'Show'}}</button>
+
+<hr>
+
+<button (click)="toggleDiv()">Toggle Div</button>
+@if(showOneDiv){
+    <div style="background-color: rebeccapurple; height: 100px; width: 100px;">
+    </div>
+}
+@else{
+    <div style="background-color: blue; height: 100px; width: 100px;">
+    </div>
+}
+
+
+
