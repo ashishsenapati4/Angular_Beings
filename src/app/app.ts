@@ -6,18 +6,19 @@ import { Profile } from './profile/profile';
 import { NewProfile } from './new-profile/new-profile';
 import { User } from './user/user';
 import { email } from '@angular/forms/signals';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Todolist } from './todolist/todolist';
 import { CommonModule, NgFor, NgIf, NgSwitch, NgSwitchCase } from '@angular/common';
 import { Header2 } from './header2/header2';
+import { retry } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   // imports: [Login, Signup, Profile, NewProfile],
   imports:[User, NewProfile, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2],
   templateUrl: './app.html',
-  // styleUrl: './app.css'
-  styles:["p{background-color:green; font-size:30px} button{font-size:20px}"] //style inside app.ts
+  styleUrl: './app.css'
+ // styles:["p{background-color:green; font-size:30px} button{font-size:20px}"] //style inside app.ts
 })
 export class App {
   // buttonClickEvent(){
@@ -296,23 +297,61 @@ ngOnInit() {
 }
 
 //Reactive Formcontrol
-reactive_name = new FormControl();
-reactive_password = new FormControl();
-reactive_email = new FormControl();
+// reactive_name = new FormControl();
+// reactive_password = new FormControl();
+// reactive_email = new FormControl();
 
-getValue(){
-  console.log(this.reactive_name.value);
-  console.log(this.reactive_password.value);
-  console.log(this.reactive_email.value);
+// getValue(){
+//   console.log(this.reactive_name.value);
+//   console.log(this.reactive_password.value);
+//   console.log(this.reactive_email.value);
+// }
+
+// setValue(){
+//   this.reactive_name.setValue("Peter")
+//   this.reactive_password.setValue("pass")
+//   this.reactive_email.setValue("peter@gmail.com")
+// }
+
+// profileForm = new FormGroup({
+//   name:new FormControl('Ashish'),
+//   email:new FormControl('ashiexy@gmail.com'),
+//   password:new FormControl('7899')
+// })
+
+// submitData(){
+//   console.log(this.profileForm.value)
+// }
+
+// setValue(){
+//   this.profileForm.setValue({
+//     name:'Peter Parker',
+//     password:'738929',
+//     email:'petexy@gmail.com'
+//   })
+
+//
+profileForm = new FormGroup({
+  name:new FormControl('',[Validators.required]),
+  email:new FormControl('', [Validators.required, Validators.maxLength(34),Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]),
+  password:new FormControl('',[Validators.required, Validators.minLength(5)])
+})
+
+submitData(){
+  console.log(this.profileForm.value)
 }
 
-setValue(){
-  this.reactive_name.setValue("Peter")
-  this.reactive_password.setValue("pass")
-  this.reactive_email.setValue("peter@gmail.com")
+get name_1(){
+  return this.profileForm.get('name')
 }
 
+get email(){
+  return this.profileForm.get('email')
+}
 
+get password(){
+  return this.profileForm.get('password')
+}
 }
 
 
