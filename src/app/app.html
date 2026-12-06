@@ -281,7 +281,7 @@
     <h2>{{profileForm.value.email}}</h2>
     <h2>{{profileForm.value.password}}</h2> -->
 
-    <h1>Reactive Forms Validation</h1>
+    <!-- <h1>Reactive Forms Validation</h1>
     <form [formGroup]="profileForm">
     <input type="text" placeholder="enter name" formControlName="name">
     <span *ngIf="name_1?.hasError('required')">*</span>
@@ -299,4 +299,66 @@
     <br><br>
 
     <button (click)="submitData()">Submit</button>
+    </form> -->
+
+    <h2>Template Driven Forms</h2>
+    <!-- <form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
+    <input type="text" placeholder="enter name" name="name_2" ngModel>
+    <br><br>
+    <input type="password" placeholder="enter password" name="password_2" ngModel>
+    <br><br>
+    
+    <select name="" name="gender" ngModel>
+        <option value="">Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+    <br><br>
+    <input type="range" name="range" ngModel/>
+    <br><br>
+    <button>Add User</button>
     </form>
+    <h2>{{userData?.name_2}}</h2>
+    <h2>{{userData?.password_2}}</h2>
+    <h2>{{userData?.gender}}</h2>
+    <h2>{{userData?.range}}</h2> -->
+
+    <h2>Validation in Template Driven Forms</h2>
+    <form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
+    <input required #name="ngModel" type="text" placeholder="enter name" name="name_2" ngModel>
+    <span class="error" *ngIf="name.invalid && name.touched">Name is required.</span>
+    <br><br>
+
+    <input #password="ngModel" type="password" required minlength="5" maxlength="10" placeholder="enter password" name="password_2" ngModel>
+    <span class="error" *ngIf="password.invalid && password.touched">Password is required. min len 5 max len 10</span>
+    <br><br>
+    
+    <input #email="ngModel" email type="email" required maxlength="30" placeholder="enter email" name="email" ngModel>
+    <span class="error" *ngIf="email.invalid && email.touched">Please enter valid email</span>
+    <br><br>
+
+    <input #email="ngModel" email type="email" required maxlength="30" placeholder="enter email" name="email" ngModel>
+    <span class="error" *ngIf="email.invalid && email.touched">Please enter valid email</span>
+    <br><br>
+
+    <input #address="ngModel" type="text" pattern="[a-zA-Z0-9\s]+" maxlength="30" placeholder="enter address" name="address" ngModel>
+    <span class="error" *ngIf="address.invalid && address.touched">Please enter valid address</span>
+    <br><br>
+
+    <select #gender="ngModel" required name="gender" ngModel>
+        <option value="">Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <span class="error" *ngIf="gender.invalid && gender.touched">Please select gender</span>
+
+    <br><br>
+    <input type="range" name="range" ngModel/>
+    <br><br>
+    <button [disabled]="userForm.invalid">Add User</button>
+    </form>
+    <h2>{{userData?.name_2}}</h2>
+    <h2>{{userData?.password_2}}</h2>
+    <h2>{{userData?.email}}</h2>
+    <h2>{{userData?.gender}}</h2>

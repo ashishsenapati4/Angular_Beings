@@ -6,7 +6,7 @@ import { Profile } from './profile/profile';
 import { NewProfile } from './new-profile/new-profile';
 import { User } from './user/user';
 import { email } from '@angular/forms/signals';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Todolist } from './todolist/todolist';
 import { CommonModule, NgFor, NgIf, NgSwitch, NgSwitchCase } from '@angular/common';
 import { Header2 } from './header2/header2';
@@ -15,7 +15,7 @@ import { retry } from 'rxjs';
 @Component({
   selector: 'app-root',
   // imports: [Login, Signup, Profile, NewProfile],
-  imports:[User, NewProfile, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2],
+  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2],
   templateUrl: './app.html',
   styleUrl: './app.css'
  // styles:["p{background-color:green; font-size:30px} button{font-size:20px}"] //style inside app.ts
@@ -331,27 +331,36 @@ ngOnInit() {
 //   })
 
 //
-profileForm = new FormGroup({
-  name:new FormControl('',[Validators.required]),
-  email:new FormControl('', [Validators.required, Validators.maxLength(34),Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]),
-  password:new FormControl('',[Validators.required, Validators.minLength(5)])
-})
 
-submitData(){
-  console.log(this.profileForm.value)
-}
+//Applying validation in Reactive Forms...
+// profileForm = new FormGroup({
+//   name:new FormControl('',[Validators.required]),
+//   email:new FormControl('', [Validators.required, Validators.maxLength(34),Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]),
+//   password:new FormControl('',[Validators.required, Validators.minLength(5)])
+// })
 
-get name_1(){
-  return this.profileForm.get('name')
-}
+// submitData(){
+//   console.log(this.profileForm.value)
+// }
 
-get email(){
-  return this.profileForm.get('email')
-}
+// get name_1(){
+//   return this.profileForm.get('name')
+// }
 
-get password(){
-  return this.profileForm.get('password')
-}
+// get email(){
+//   return this.profileForm.get('email')
+// }
+
+// get password(){
+//   return this.profileForm.get('password')
+// }
+
+  userData:any=null;
+  addUser(val:any){
+    console.log(val)
+    this.userData=val
+  }
+
 }
 
 
