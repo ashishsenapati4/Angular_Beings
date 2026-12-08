@@ -11,11 +11,13 @@ import { Todolist } from './todolist/todolist';
 import { CommonModule, NgFor, NgIf, NgSwitch, NgSwitchCase } from '@angular/common';
 import { Header2 } from './header2/header2';
 import { retry } from 'rxjs';
+import { User2 } from './user2/user2';
+import { UserComp } from './user-comp/user-comp';
 
 @Component({
   selector: 'app-root',
   // imports: [Login, Signup, Profile, NewProfile],
-  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2],
+  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2, User2, UserComp],
   templateUrl: './app.html',
   styleUrl: './app.css'
  // styles:["p{background-color:green; font-size:30px} button{font-size:20px}"] //style inside app.ts
@@ -177,24 +179,24 @@ export class App {
 
 //Example 2
 //---------
-userName = signal('Shot Gun');
-displayHeading=signal(false);
+// userName = signal('Shot Gun');
+// displayHeading=signal(false);
 
-count=signal(0);
-constructor(){
-  effect(()=>{
-    if((this.count())%2==0){
-      this.displayHeading.set(true);
-      //if you want to display te heading only for a certain period of time..
-      setTimeout(()=>{
-        this.displayHeading.set(false)
-      },2000)
-    }
-    else{
-      this.displayHeading.set(false);
-    }
-  })
-}
+// count=signal(0);
+// constructor(){
+//   effect(()=>{
+//     if((this.count())%2==0){
+//       this.displayHeading.set(true);
+//       //if you want to display te heading only for a certain period of time..
+//       setTimeout(()=>{
+//         this.displayHeading.set(false)
+//       },2000)
+//     }
+//     else{
+//       this.displayHeading.set(false);
+//     }
+//   })
+// }
 
 //@for loop contextual variable example
 // ----------------------------------------
@@ -355,12 +357,19 @@ ngOnInit() {
 //   return this.profileForm.get('password')
 // }
 
-  userData:any=null;
-  addUser(val:any){
-    console.log(val)
-    this.userData=val
-  }
+  // userData:any=null;
+  // addUser(val:any){
+  //   console.log(val)
+  //   this.userData=val
+  // }
 
+  // userName:string='Ashish'
+
+  // changeUser(val:string){
+  //   this.userName=val;
+  // }
+
+  newUsers=['Anil','Bruce','Peter','John','Tony']
 }
 
 

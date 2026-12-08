@@ -324,7 +324,7 @@
     <h2>{{userData?.range}}</h2> -->
 
     <h2>Validation in Template Driven Forms</h2>
-    <form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
+    <!-- <form #userForm="ngForm" (ngSubmit)="addUser(userForm.value)">
     <input required #name="ngModel" type="text" placeholder="enter name" name="name_2" ngModel>
     <span class="error" *ngIf="name.invalid && name.touched">Name is required.</span>
     <br><br>
@@ -361,4 +361,23 @@
     <h2>{{userData?.name_2}}</h2>
     <h2>{{userData?.password_2}}</h2>
     <h2>{{userData?.email}}</h2>
-    <h2>{{userData?.gender}}</h2>
+    <h2>{{userData?.gender}}</h2> -->
+    
+    <h1>Passing data from parent to child Component</h1>
+    <!-- <app-user2 [user]="userName" city="Noida"></app-user2>
+
+    <select #selectedUser (change)="changeUser(selectedUser.value)" name="" id="">
+        <option value="Anil">Anil</option>
+        <option value="Pete">Pete</option>
+        <option value="Trump">Trump</option>
+        <option value="Vance">Vance</option>
+    </select> -->
+
+    <h1>Reuse component</h1>
+    @for(user of newUsers; track user){
+        <div>
+            <app-user-comp [user]="user"></app-user-comp>
+        </div>
+    }
+
+    
