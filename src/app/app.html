@@ -381,7 +381,19 @@
     <!-- } -->
 
     <h1>Passing data from child to parent comp</h1>
-    <app-user-child-comp (getUsers)="handleUser($event)"></app-user-child-comp>
+    <!-- <app-user-child-comp (getUsers)="handleUser($event)"></app-user-child-comp>
     @for(user of userss;track user){
         <h3>{{user}}</h3>
-    }
+    } -->
+
+    <h1>Pipes in Angular</h1>
+    <h3>{{code | uppercase}}</h3>
+    <h3>{{code | titlecase}}</h3>
+    <h3>{{code | lowercase}}</h3>
+    <h3>Today is {{today | date:'fullDate'}}</h3>
+    <h3>{{today | date:'hh:mm:ss'}}</h3>
+    <h3>{{amount|currency:'INR'}}</h3>
+    <h3>{{amount|currency:'EUR'}}</h3>
+
+    <!-- using 2 pipes together-->
+     <h3>{{today | date:'fullDate' | uppercase}}</h3>

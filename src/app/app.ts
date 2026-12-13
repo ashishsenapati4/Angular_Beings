@@ -372,11 +372,16 @@ ngOnInit() {
 
   // newUsers=['Anil','Bruce','Peter','John','Tony']
 
-  userss:string[] | undefined;
-  handleUser(users:string[]){
-    console.log(users);
-    this.userss=users;
-  }
+  // userss:string[] | undefined;
+  // handleUser(users:string[]){
+  //   console.log(users);
+  //   this.userss=users;
+  // }
+
+  //pipes in angular
+  code:string="This is a pipe example"
+  today = new Date();
+  amount = 10;
 }
 
 
