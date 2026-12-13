@@ -14,11 +14,12 @@ import { retry } from 'rxjs';
 import { User2 } from './user2/user2';
 import { UserComp } from './user-comp/user-comp';
 import { UserChildComp } from './user-child-comp/user-child-comp';
+import { CurrencyConverterPipe } from './pipes/currency-converter-pipe';
 
 @Component({
   selector: 'app-root',
   // imports: [Login, Signup, Profile, NewProfile],
-  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2, User2, UserComp, UserChildComp],
+  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2, User2, UserComp, UserChildComp, CurrencyConverterPipe],
   templateUrl: './app.html',
   styleUrl: './app.css'
  // styles:["p{background-color:green; font-size:30px} button{font-size:20px}"] //style inside app.ts

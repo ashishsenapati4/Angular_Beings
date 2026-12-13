@@ -386,7 +386,7 @@
         <h3>{{user}}</h3>
     } -->
 
-    <h1>Pipes in Angular</h1>
+    <!-- <h1>Pipes in Angular</h1>
     <h3>{{code | uppercase}}</h3>
     <h3>{{code | titlecase}}</h3>
     <h3>{{code | lowercase}}</h3>
@@ -396,4 +396,11 @@
     <h3>{{amount|currency:'EUR'}}</h3>
 
     <!-- using 2 pipes together-->
-     <h3>{{today | date:'fullDate' | uppercase}}</h3>
+     <!-- <h3>{{today | date:'fullDate' | uppercase}}</h3> --> -->
+
+     <h1>Custom pipes in Angular</h1>
+     <h3>10 USD in INR is {{amount | currencyConverter | currency:'INR'}}</h3>
+     <h3>10 YEN in INR is {{amount | currencyConverter:0.57 | currency:'INR'}}</h3>
+     <h3>10 EUR in INR is {{amount | currencyConverter:99.5 | currency:'INR'}}</h3>
+
+     
