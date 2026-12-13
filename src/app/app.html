@@ -374,10 +374,14 @@
     </select> -->
 
     <h1>Reuse component</h1>
-    @for(user of newUsers; track user){
+    <!-- @for(user of newUsers; track user){
         <div>
             <app-user-comp [user]="user"></app-user-comp>
-        </div>
-    }
+        </div> -->
+    <!-- } -->
 
-    
+    <h1>Passing data from child to parent comp</h1>
+    <app-user-child-comp (getUsers)="handleUser($event)"></app-user-child-comp>
+    @for(user of userss;track user){
+        <h3>{{user}}</h3>
+    }

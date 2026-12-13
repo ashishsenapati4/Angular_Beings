@@ -13,11 +13,12 @@ import { Header2 } from './header2/header2';
 import { retry } from 'rxjs';
 import { User2 } from './user2/user2';
 import { UserComp } from './user-comp/user-comp';
+import { UserChildComp } from './user-child-comp/user-child-comp';
 
 @Component({
   selector: 'app-root',
   // imports: [Login, Signup, Profile, NewProfile],
-  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2, User2, UserComp],
+  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2, User2, UserComp, UserChildComp],
   templateUrl: './app.html',
   styleUrl: './app.css'
  // styles:["p{background-color:green; font-size:30px} button{font-size:20px}"] //style inside app.ts
@@ -369,7 +370,13 @@ ngOnInit() {
   //   this.userName=val;
   // }
 
-  newUsers=['Anil','Bruce','Peter','John','Tony']
+  // newUsers=['Anil','Bruce','Peter','John','Tony']
+
+  userss:string[] | undefined;
+  handleUser(users:string[]){
+    console.log(users);
+    this.userss=users;
+  }
 }
 
 
