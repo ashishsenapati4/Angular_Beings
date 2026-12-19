@@ -398,16 +398,25 @@
     <!-- using 2 pipes together-->
      <!-- <h3>{{today | date:'fullDate' | uppercase}}</h3> --> 
 
-     <!-- <h1>Custom pipes in Angular</h1>
-     <h3>10 USD in INR is {{amount | currencyConverter | currency:'INR'}}</h3>
+     <h1>Custom pipes in Angular</h1>
+     <!--<h3>10 USD in INR is {{amount | currencyConverter | currency:'INR'}}</h3>
      <h3>10 YEN in INR is {{amount | currencyConverter:0.57 | currency:'INR'}}</h3>
      <h3>10 EUR in INR is {{amount | currencyConverter:99.5 | currency:'INR'}}</h3> -->
 
      <h1>Life cycle methods in Angular</h1>
-     <button (click)="updateCounter()">{{countter}}</button>
+     <!-- <button (click)="updateCounter()">{{countter}}</button>
      
      <div *ngIf="countter!=5">
         <app-lifecycle [counter]="countter" #user></app-lifecycle>
-     </div>
+     </div> -->
+
+     <h1>Services in Angular</h1>
+     <button (click)="getData()">Load Data</button>
+     @for(item of productData;track item){
+        <h3>Name:- {{item.name}}</h3>
+        <h3>Category:- {{item.category}}</h3>
+        <h3>Price:- {{item.price}}</h3>
+        <br/>
+     }
 
      

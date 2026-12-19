@@ -16,6 +16,7 @@ import { UserComp } from './user-comp/user-comp';
 import { UserChildComp } from './user-child-comp/user-child-comp';
 import { CurrencyConverterPipe } from './pipes/currency-converter-pipe';
 import { Lifecycle } from './lifecycle/lifecycle';
+import { Productservice } from './services/productservice';
 
 @Component({
   selector: 'app-root',
@@ -292,14 +293,14 @@ colors = ['red','yellow', 'green', 'brown', 'pink'];
 color = signal(this.colors[0]);
 index = 0;
 
-ngOnInit() {
-  setInterval(() => {
-    this.index = (this.index + 1) % this.colors.length;
-    this.color.set(this.colors[this.index]);
+// ngOnInit() {
+//   setInterval(() => {
+//     this.index = (this.index + 1) % this.colors.length;
+//     this.color.set(this.colors[this.index]);
 
-    // console.log(this.color());
-  }, 2000);
-}
+//     // console.log(this.color());
+//   }, 2000);
+// }
 
 //Reactive Formcontrol
 // reactive_name = new FormControl();
@@ -386,18 +387,32 @@ ngOnInit() {
   // amount = 10;
 
   //Lifecycle hooks in Angular
-  @ViewChild('user') Lifecycle:any
+  // @ViewChild('user') Lifecycle:any
 
   countter=0;
 
-  constructor(){
-    afterEveryRender(()=>{
-      console.log("afterEveryRender", this.Lifecycle.counter)
-    })
-  }
+  // constructor(){
+  //   afterEveryRender(()=>{
+  //     console.log("afterEveryRender", this.Lifecycle.counter)
+  //   })
+  // }
 
   updateCounter(){
     this.countter++;
+  }
+
+  //Services in Angular
+
+  productData: {
+    name: string;
+    category: string;
+    price: number;
+  }[] | undefined
+
+  constructor(private prodService:Productservice){}
+  getData(){
+    console.log(this.prodService.getProductData());
+    this.productData = this.prodService.getProductData();
   }
 }
 
