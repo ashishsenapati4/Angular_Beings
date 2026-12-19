@@ -411,12 +411,29 @@
      </div> -->
 
      <h1>Services in Angular</h1>
-     <button (click)="getData()">Load Data</button>
+     <!-- <button (click)="getData() ">Load Data</button>
      @for(item of productData;track item){
         <h3>Name:- {{item.name}}</h3>
         <h3>Category:- {{item.category}}</h3>
         <h3>Price:- {{item.price}}</h3>
-        <br/>
-     }
+        <br/> -->
+     <!-- } -->
+
+     <h2>API Call Service</h2>
+     <div>
+        @for(item of productData;track item.id){
+            <ul>
+                <li>{{item.title}}</li>
+                <li>{{item.description}}</li>
+                <li>{{item.category}}</li>
+                <li>{{item.price}}</li>
+                <li>{{item.rating}}</li>
+                <li>{{item.stock}}</li>
+                <li>
+                    <img src="{{item.thumbnail}}" alt="" />
+                </li>
+            </ul>
+        }
+     </div>
 
      

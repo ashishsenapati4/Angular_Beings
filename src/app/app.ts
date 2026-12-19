@@ -403,16 +403,25 @@ index = 0;
 
   //Services in Angular
 
-  productData: {
-    name: string;
-    category: string;
-    price: number;
-  }[] | undefined
+  // productData: {
+  //   name: string;
+  //   category: string;
+  //   price: number;
+  // }[] | undefined
 
+  // constructor(private prodService:Productservice){}
+  // getData(){
+  //   console.log(this.prodService.getProductData());
+  //   this.productData = this.prodService.getProductData();
+  // }
+
+  productData:any
   constructor(private prodService:Productservice){}
-  getData(){
-    console.log(this.prodService.getProductData());
-    this.productData = this.prodService.getProductData();
+  
+  ngOnInit(){
+    this.prodService.productList().subscribe((data:any)=>{
+      this.productData=data.products;
+    })
   }
 }
 
