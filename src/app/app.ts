@@ -1,4 +1,4 @@
-import { Component, computed, effect, Signal, signal, WritableSignal } from '@angular/core';
+import { afterEveryRender, Component, computed, effect, Signal, signal, ViewChild, WritableSignal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Login } from './login/login';
 import { Signup } from './signup/signup';
@@ -15,11 +15,12 @@ import { User2 } from './user2/user2';
 import { UserComp } from './user-comp/user-comp';
 import { UserChildComp } from './user-child-comp/user-child-comp';
 import { CurrencyConverterPipe } from './pipes/currency-converter-pipe';
+import { Lifecycle } from './lifecycle/lifecycle';
 
 @Component({
   selector: 'app-root',
   // imports: [Login, Signup, Profile, NewProfile],
-  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2, User2, UserComp, UserChildComp, CurrencyConverterPipe],
+  imports:[User, NewProfile,FormsModule, ReactiveFormsModule, Todolist, NgIf, NgFor, NgSwitch, NgSwitchCase, CommonModule, RouterOutlet, RouterLink, Header2, User2, UserComp, UserChildComp, CurrencyConverterPipe, Lifecycle],
   templateUrl: './app.html',
   styleUrl: './app.css'
  // styles:["p{background-color:green; font-size:30px} button{font-size:20px}"] //style inside app.ts
@@ -380,9 +381,24 @@ ngOnInit() {
   // }
 
   //pipes in angular
-  code:string="This is a pipe example"
-  today = new Date();
-  amount = 10;
+  // code:string="This is a pipe example"
+  // today = new Date();
+  // amount = 10;
+
+  //Lifecycle hooks in Angular
+  @ViewChild('user') Lifecycle:any
+
+  countter=0;
+
+  constructor(){
+    afterEveryRender(()=>{
+      console.log("afterEveryRender", this.Lifecycle.counter)
+    })
+  }
+
+  updateCounter(){
+    this.countter++;
+  }
 }
 
 
