@@ -18,6 +18,7 @@ import { CurrencyConverterPipe } from './pipes/currency-converter-pipe';
 import { Lifecycle } from './lifecycle/lifecycle';
 import { Productservice } from './services/productservice';
 import { Userservice } from './services/userservice';
+import { IUser } from './interfaces/IUser';
 
 @Component({
   selector: 'app-root',
@@ -425,10 +426,11 @@ index = 0;
   //   })
   // }
 
-    myUsers:any;
+    myUsers:IUser[]=[];
     constructor(private userService:Userservice){}
     ngOnInit(){
-      this.userService.getUsers().subscribe((data:any)=>{
+      this.userService.getUsers().subscribe((data:IUser[])=>{
+        console.log(data);
         this.myUsers=data;
       })
       }
