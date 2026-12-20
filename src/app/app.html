@@ -419,8 +419,8 @@
         <br/> -->
      <!-- } -->
 
-     <h2>API Call Service</h2>
-     <div>
+     <h1>API Call Service</h1>
+     <!-- <div>
         @for(item of productData;track item.id){
             <ul>
                 <li>{{item.title}}</li>
@@ -434,6 +434,15 @@
                 </li>
             </ul>
         }
-     </div>
+     </div> -->
+     
+     <h3>JSON Server API calling from Angular Client</h3>
+     @for(user of myUsers;track user.id){
+        <ul>
+            <li>{{user.name}}</li>
+            <li>{{user.email}}</li>
+            <li>{{user.age}}</li>
+        </ul>
+     }
 
      

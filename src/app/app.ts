@@ -17,6 +17,7 @@ import { UserChildComp } from './user-child-comp/user-child-comp';
 import { CurrencyConverterPipe } from './pipes/currency-converter-pipe';
 import { Lifecycle } from './lifecycle/lifecycle';
 import { Productservice } from './services/productservice';
+import { Userservice } from './services/userservice';
 
 @Component({
   selector: 'app-root',
@@ -415,14 +416,22 @@ index = 0;
   //   this.productData = this.prodService.getProductData();
   // }
 
-  productData:any
-  constructor(private prodService:Productservice){}
+  // productData:any
+  // constructor(private prodService:Productservice){}
   
-  ngOnInit(){
-    this.prodService.productList().subscribe((data:any)=>{
-      this.productData=data.products;
-    })
-  }
-}
+  // ngOnInit(){
+  //   this.prodService.productList().subscribe((data:any)=>{
+  //     this.productData=data.products;
+  //   })
+  // }
+
+    myUsers:any;
+    constructor(private userService:Userservice){}
+    ngOnInit(){
+      this.userService.getUsers().subscribe((data:any)=>{
+        this.myUsers=data;
+      })
+      }
+    }
 
 
